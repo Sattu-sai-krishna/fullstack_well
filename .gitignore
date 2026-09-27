@@ -1,0 +1,12 @@
+node_modules/
+venv/
+__pycache__/
+*.pyc
+.env
+app/trained_models/
+node_modules/
+venv/
+__pycache__/
+*.pyc
+.env
+app/trained_models/

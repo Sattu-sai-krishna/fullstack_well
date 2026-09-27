@@ -1,0 +1,155 @@
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+header h1 {
+  margin-bottom: 4px;
+  font-size: 1.7rem;
+}
+
+.subtitle {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.card h2 {
+  font-size: 1rem;
+  margin-bottom: 14px;
+  color: #111827;
+}
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+}
+
+.field {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 0.85rem;
+  color: #374151;
+}
+
+.field input[type="text"] {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+.field input[type="range"] {
+  width: 100%;
+}
+
+.value {
+  font-weight: 600;
+  color: #4f46e5;
+}
+
+button {
+  background: #4f46e5;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.result-card {
+  text-align: center;
+}
+
+.risk-score {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #4f46e5;
+}
+
+.risk-label {
+  color: #6b7280;
+  font-size: 0.8rem;
+  margin-bottom: 8px;
+}
+
+.message {
+  font-size: 0.85rem;
+  color: #374151;
+}
+
+.summary-line {
+  text-align: center;
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+
+.error-banner {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 8px 6px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.link-btn {
+  background: none;
+  color: #ef4444;
+  width: auto;
+  padding: 0;
+  font-weight: 400;
+  text-decoration: underline;
+  font-size: 0.8rem;
+}
