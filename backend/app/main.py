@@ -1,17 +1,12 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from . import models
-from .database import engine
+from .database import storage_ready
 from .routers import analysis
-
-# Create tables if they don't exist yet (fine for a demo app; use Alembic
-# migrations instead in a real production system).
-models.Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
     title="Wellness & Burnout Risk Analyzer API",
-    description="Full pipeline: user input -> ML prediction -> Postgres storage -> visualization",
+    description="Synthetic scenario comparison with optional private history",
     version="1.0.0",
 )
 
@@ -21,7 +16,8 @@ app.add_middleware(
         "https://fullstack-well.vercel.app",
         "http://localhost:5173",
     ],
-    allow_credentials=True,
+    allow_origin_regex=r"https://fullstack-well-[a-z0-9-]+-sattu-sai-krishnas-projects\.vercel\.app",
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -36,4 +32,4 @@ def root():
 
 @app.get("/health")
 def health():
-    return {"status": "healthy"}
+    return {"status": "healthy", "prediction": "ready", "history": "available" if storage_ready() else "unavailable"}
